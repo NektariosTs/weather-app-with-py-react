@@ -17,5 +17,5 @@ class Weather(Base):
     temperature = Column(Float, nullable=False)
     windspeed = Column(Float, nullable=False)
     condition = Column(String(50), nullable=False)
-    time = Column(DateTime, default=datetime.utcnow, nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    time = Column(DateTime(timezone=True), nullable=False)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
